@@ -26,7 +26,7 @@ namespace FoodeDelivery.Application.Orders.Query.GetOrderByUserId
                 {Id = order.Id,
                     UserId = order.UserId,
                     FoodId = order.FoodId,
-                    RestuarantId = order.RestuarantId
+                    RestuarantId = order.RestaurantId
                 }); 
             }
             return response;   

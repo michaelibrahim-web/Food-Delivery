@@ -11,7 +11,7 @@ namespace FoodDelivery.Domain.Entities
         
         public int UserId { get; set; }
         public int FoodId { get; set; }
-        public int RestuarantId { get; set; }
+        public int RestaurantId { get; set; }
        
 
         // Navigation properties

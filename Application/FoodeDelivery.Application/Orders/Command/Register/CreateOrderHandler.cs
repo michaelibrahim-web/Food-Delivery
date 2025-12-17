@@ -43,20 +43,18 @@ namespace FoodeDelivery.Application.Orders.Command.Register
             {
                 UserId = request.UserId,
                 FoodId = request.FoodId,
-                RestuarantId = request.RestaurantId,
+                RestaurantId = request.RestaurantId,
              };
 
             await _orderRepository.AddOrderAsync(order);
-            var response = new OrderResponse
+
+            return new OrderResponse
             {
                 Id = order.Id,
                 UserId = order.UserId,
                 FoodId = order.FoodId,
-                RestuarantId = order.RestuarantId,
+                RestuarantId = order.RestaurantId
             };
-         
-            user.Orders = (ICollection<Order>)order;
-            return response;
 
         }
     }

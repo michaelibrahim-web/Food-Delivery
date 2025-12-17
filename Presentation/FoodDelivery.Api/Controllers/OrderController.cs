@@ -53,7 +53,7 @@ namespace FoodDelivery.Api.Controllers
             {
                 return NotFound();
             }
-            return Ok();
+            return NoContent();
         }
     }
 }

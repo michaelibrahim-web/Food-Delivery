@@ -27,7 +27,7 @@ namespace FoodeDelivery.Application.Orders.Qoery.GetAllOrder
                 {Id = order.Id,
                     UserId = order.UserId,
                     FoodId = order.FoodId,
-                    RestuarantId = order.RestuarantId
+                    RestuarantId = order.RestaurantId
                 });
             }
 

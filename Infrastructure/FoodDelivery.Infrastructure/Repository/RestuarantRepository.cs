@@ -25,9 +25,7 @@ namespace FoodDelivery.Infrastructure.Repository
 
         public async Task<Restaurant> GetRestaurantByIdAsync(int id)
         {
-            var restaurant = await _context.Restaurants
-        .AsNoTracking()
-        .FirstOrDefaultAsync(r => r.Id == id);
+            var restaurant = await _context.Restaurants.FirstOrDefaultAsync(r => r.Id == id && !r.IsDeleted);
             return restaurant;
 
         }
@@ -37,7 +35,6 @@ namespace FoodDelivery.Infrastructure.Repository
             await _context.Restaurants.AddAsync(restaurant);
             await _context.SaveChangesAsync();
         }
-        //eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwidW5pcXVlX25hbWUiOiJhbCIsImVtYWlsIjoiYWxAZ21haWwuY29tIiwiZXhwIjoxNzY1OTIxODk1LCJpc3MiOiJGb29kRGVsaXZlcnlBcHAiLCJhdWQiOiJGb29kRGVsaXZlcnlBcHBBcHBVc2VycyJ9.P-IlrD2DPBMVmYldClcXr7CbK5ZPtS18J5IkQ062xWo
         public async Task UpdateRestaurantAsync(Restaurant restaurant)
         {
             _context.Restaurants.Update(restaurant);

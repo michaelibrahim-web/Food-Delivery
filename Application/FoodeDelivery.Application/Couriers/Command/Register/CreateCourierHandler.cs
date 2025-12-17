@@ -32,10 +32,10 @@ namespace FoodeDelivery.Application.Couriers.Command.Register
                 RestaurantId = request.RestaurantId,
                 Location = request.Location
             };
-            var courier = _courierRepository.AddCourierAsync(result);
+            await _courierRepository.AddCourierAsync(result);
             var response = new CourierResponse
             {Id = result.Id,
-                Location = result.Location
+              Location = result.Location
             };  
             return response;
         }
